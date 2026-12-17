@@ -10,6 +10,12 @@ A collection of practical projects across Python, applied machine learning, NLP,
 | [ContextVault — MCP Memory Workbench](next-gen-ai/mcp-memory-workbench/) | Python, MCP, SQLite FTS5 | Persistent local memory exposed as MCP tools and resources |
 | [LLM Red-Team & Observability Workbench](next-gen-ai/llm-redteam-observability/) | Python, Streamlit, OpenAI-compatible API | Safety/grounding test suites, latency, token/cost metrics, CSV reports |
 
+## Unified multi-model AI application
+
+| Project | Stack | Engineering focus |
+|---|---|---|
+| [Omni AI Workbench](next-gen-ai/omni-ai-workbench/) | Python, Streamlit, OpenAI-compatible APIs, Ollama | Multi-provider chat, coding/study/research modes, file context and side-by-side model comparison |
+
 ## Individual portfolio projects
 
 | Project | Stack | Focus |
