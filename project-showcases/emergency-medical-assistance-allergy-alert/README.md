@@ -1,24 +1,33 @@
-# Emergency Medical Assistance & Allergy Alert System
+# Emergency Medical Assistance & Allergy Alert — runnable portfolio prototype
 
-**Tech stack:** Java, C++, REST APIs, MySQL, JavaScript, Computer Vision
+**Stack:** Java 17, Spring Boot REST API, HTML, CSS, JavaScript
 
-## Overview
-An emergency-assistance web application designed to combine environmental and allergy-related information with accessible emergency-request functionality.
+A small browser interface and backend for recording simulated emergency alerts and exploring an illustrative environmental sensitivity score.
 
-## Key components
-- **Environmental information:** Integrates OpenWeatherMap and pollen data APIs to surface weather and allergy-related conditions.
-- **Hands-free emergency requests:** Includes a computer-vision-based hand-signal recognition module intended to help users with limited mobility request assistance.
-- **Symptom and allergy matching:** Matches reported symptoms and allergy information to relevant guidance and recommendations.
+## Run
+Requires Java 17 and Maven:
+```bash
+cd backend
+mvn spring-boot:run
+```
+Open `frontend/index.html`. Backend runs at `http://localhost:8080`.
 
-## Engineering areas demonstrated
-- Java application development and integration with REST APIs.
-- Relational data management with MySQL.
-- Frontend integration using JavaScript.
-- Computer vision interaction design and event handling.
-- Combining external environmental data with user-provided health context.
+## API
+- `POST /api/alerts` — create a simulated alert.
+- `GET /api/alerts` — list alerts in server memory.
+- `DELETE /api/alerts/{id}` — delete an alert.
+- `GET /api/risk?pollen=20&aqi=30&sensitivity=20` — calculate an illustrative score.
 
-## Important scope note
-This README documents the project based on the supplied project summary. The application source code, API configuration, database schema, and computer-vision model are not included in this portfolio entry yet. Add those files before presenting this folder as a runnable code repository.
+Example request:
+```json
+{"name":"Alex","message":"Need assistance","allergy":"pollen","location":"Bengaluru"}
+```
 
-## Safety note
-This is an academic project description, not a clinically validated medical device. It should not be used as a substitute for emergency services or professional medical advice.
+## Included features
+- Record, list and delete demo alerts.
+- Store name, message, allergy and optional location in memory.
+- Calculate an illustrative score from pollen, AQI and user-entered sensitivity.
+- Responsive browser interface; no API keys required.
+
+## Scope and safety
+This is a newly authored educational portfolio implementation based on the project description, not a copy of the original team source. Alerts are not sent to anyone and no help is dispatched. The score is a toy formula, not a validated health model. No emergency dispatch, diagnosis, treatment advice, live API integrations or computer-vision gesture recognition are implemented in this baseline.
