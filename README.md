@@ -1,6 +1,14 @@
 # Developer Portfolio
 
-A collection of practical projects across Python, applied machine learning, NLP, and Java backend development, alongside collaborative and academic project work.
+A collection of practical projects across Python, applied machine learning, NLP, Java backend development, LLM engineering and GenAI systems.
+
+## Next-generation LLM & GenAI projects
+
+| Project | Stack | Engineering focus |
+|---|---|---|
+| [Agentic Research Copilot](next-gen-ai/agentic-research-copilot/) | Python, FastAPI, TF-IDF, optional LLM API | Plan/retrieve/synthesize/critique workflow with evidence trace |
+| [ContextVault — MCP Memory Workbench](next-gen-ai/mcp-memory-workbench/) | Python, MCP, SQLite FTS5 | Persistent local memory exposed as MCP tools and resources |
+| [LLM Red-Team & Observability Workbench](next-gen-ai/llm-redteam-observability/) | Python, Streamlit, OpenAI-compatible API | Safety/grounding test suites, latency, token/cost metrics, CSV reports |
 
 ## Individual portfolio projects
 
@@ -27,7 +35,9 @@ A collection of practical projects across Python, applied machine learning, NLP,
 | [Orchids — Geo-Aware Health Risk Alert](collaborative-projects/orchids-geo-aware-health-risk-alert/) | Next.js, React, TypeScript | Location-aware environmental health dashboard, condition-based alerts, exposure tracking. [Original team repository](https://github.com/Prashiiiii/orchids-geo-aware-health-risk-alert) |
 
 ## About
-Computer Science undergraduate interested in backend engineering, Python, and applied machine learning.
+Computer Science undergraduate interested in backend engineering, Python, applied machine learning and AI engineering.
 
-## Attribution and limitations
-The three academic project folders above contain newly authored portfolio implementations based on the project summaries, not recovered copies of the original team submissions. Each folder documents what is and is not implemented. The emergency and fetal-health projects are educational prototypes, not medical devices or diagnostic systems. The agriculture ranking is a rule-based demonstration, not a validated agronomic recommendation engine. Collaborative work links to its original repository; individual contributions should be represented accurately.
+## Attribution, implementation and limitations
+The three next-generation AI projects are newly authored portfolio implementations. The research copilot uses local TF-IDF retrieval and optional LLM synthesis; the MCP workbench provides local SQLite memory tools; the evaluation workbench uses transparent lexical checks that are not proof of model safety. Each project documents setup and limitations.
+
+The three academic project folders contain new portfolio implementations based on project summaries, not recovered copies of original team submissions. The emergency and fetal-health projects are educational prototypes, not medical devices or diagnostic systems. The agriculture ranking is a rule-based demonstration, not a validated agronomic recommendation engine. Collaborative work links to its original team repository; individual contributions should be represented accurately.
