@@ -23,3 +23,13 @@ Collaborative projects link to their original team repositories. Individual cont
 
 ## About
 Computer Science undergraduate interested in backend engineering, Python, and applied machine learning.
+
+## Academic and collaborative project showcases
+
+These entries document additional projects and their technical scope. The showcase folders currently contain project documentation; implementation source should be added before treating them as runnable repositories.
+
+| Project | Stack | Focus |
+|---|---|---|
+| [Emergency Medical Assistance & Allergy Alert](project-showcases/emergency-medical-assistance-allergy-alert/) | Java, C++, REST APIs, MySQL, JavaScript, Computer Vision | Environmental/allergy information and hand-signal-based emergency requests |
+| [Explainable Fetal Neurological Risk Screening](project-showcases/fetal-neurological-risk-screening/) | Python, TensorFlow/Keras, CNN, XAI | Ultrasound image classification and model explainability |
+| [Smart Agriculture Assistance Platform — SIH](project-showcases/smart-agriculture-assistance-platform-sih/) | Java, Spring Boot, MySQL, REST APIs | Soil/environment-driven crop recommendation backend |
