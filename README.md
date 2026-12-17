@@ -1,18 +1,25 @@
 # Developer Portfolio
 
-A collection of practical, independently runnable projects covering Python, data science, NLP, REST APIs, and full-stack development.
+A collection of practical projects across Python, applied machine learning, NLP, and Java backend development, alongside collaborative full-stack work.
 
-## Projects
+## Individual portfolio projects
 
-| Project | Stack | What it demonstrates |
+| Project | Stack | Focus |
 |---|---|---|
-| [Smart Expense Tracker](smart-expense-tracker/) | Python, Flask, SQLite | CRUD, validation, summaries, REST-style routes |
-| [AI Resume Analyzer](ai-resume-analyzer/) | Python, Streamlit, scikit-learn | Text processing, skill extraction, explainable matching |
-| [Fraud Detection Lab](fraud-detection-lab/) | Python, pandas, scikit-learn | Imbalanced classification, evaluation, reproducibility |
-| [Job Application Tracker API](job-tracker-api/) | Java, Spring Boot, H2 | Layered backend, validation, REST endpoints |
-| [Secure Task API](secure-task-api/) | Java, Spring Boot | CRUD API foundation and clean service architecture |
+| [Smart Expense Tracker](smart-expense-tracker/) | Python, Flask, SQLite | CRUD, validation, reporting |
+| [AI Resume Analyzer](ai-resume-analyzer/) | Python, Streamlit, scikit-learn | NLP, TF-IDF matching, keyword gaps |
+| [Fraud Detection Lab](fraud-detection-lab/) | Python, pandas, scikit-learn | Imbalanced classification, evaluation |
+| [Job Application Tracker API](job-tracker-api/) | Java, Spring Boot, H2 | REST, persistence, CRUD |
+| [Secure Task API](secure-task-api/) | Java, Spring Boot | Layered API design |
 
-Each folder contains its own setup instructions. These are portfolio starter applications; use the included sample data and README instructions to run them locally.
+## Collaborative projects
+
+| Project | Stack | Details |
+|---|---|---|
+| [Orchids — Geo-Aware Health Risk Alert](collaborative-projects/orchids-geo-aware-health-risk-alert/) | Next.js, React, TypeScript | Location-aware environmental health dashboard, condition-based alerts, exposure tracking. [Original team repository](https://github.com/Prashiiiii/orchids-geo-aware-health-risk-alert) |
+
+## Notes
+Collaborative projects link to their original team repositories. Individual contributions should be represented accurately; this portfolio does not imply sole authorship of team code.
 
 ## About
 Computer Science undergraduate interested in backend engineering, Python, and applied machine learning.
