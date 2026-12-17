@@ -1,25 +1,40 @@
-# Explainable Deep Learning Framework for Fetal Neurological Risk Screening
+# Explainable Ultrasound Image Classification — research prototype
 
-**Tech stack:** Python, TensorFlow/Keras, CNN, Explainable AI (XAI), Image Processing
+**Stack:** Python, TensorFlow/Keras, CNN, Grad-CAM (XAI)
 
-## Overview
-A research-oriented image-classification pipeline exploring potential fetal neurological risk patterns in ultrasound images. The workflow combines image preprocessing, convolutional neural network (CNN) classification, and explainability methods to make model outputs easier to inspect.
+This runnable educational baseline trains a CNN on a folder-based image dataset and provides inference plus Grad-CAM visualization for qualitative debugging.
 
-## Project workflow
-1. **Dataset preparation:** Organise and prepare ultrasound image data for experimentation.
-2. **Image preprocessing:** Apply image-processing steps before model training and inference.
-3. **Feature learning and classification:** Experiment with CNN-based feature extraction and classification.
-4. **Explainability:** Use XAI techniques to highlight image regions that influence model predictions.
-5. **Evaluation and analysis:** Review classification metrics and prediction outputs, document limitations, and identify possible improvements.
+## Setup
+Python 3.10/3.11 recommended.
+```bash
+python -m venv .venv
+# Windows: .venv\\Scripts\\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+```
 
-## Contributions described
-- Dataset preparation and image-processing workflow.
-- CNN model experimentation using TensorFlow/Keras.
-- Integration of explainability methods for interpreting model predictions.
-- Result analysis and technical documentation as part of a team.
+## Dataset layout
+Use only authorized, de-identified images:
+```
+data/
+  class_a/image001.png
+  class_b/image002.png
+```
+Folder names become labels; the code does not assign medical meaning to them.
 
-## Responsible-use note
-This is an academic research prototype, not a diagnostic system. Model outputs must not be interpreted as a medical diagnosis or used for clinical decisions without rigorous validation, appropriate approvals, and qualified medical oversight.
+## Run
+```bash
+python train.py --data data --epochs 5
+python predict.py --image path/to/authorized-image.png
+```
+Use `save_gradcam(model, image_path)` from `src.explain` after loading a trained model.
 
-## Implementation status
-This entry captures the project summary and workflow. The training code, dataset references, trained weights, evaluation results, and XAI visualisations have not been added to this portfolio folder yet. Do not report performance figures until they are supported by the actual experiment results.
+## Included code
+- `src/data.py`: dataset loading and train/validation split.
+- `src/model.py`: CNN baseline.
+- `train.py`: training and model export.
+- `predict.py`: single-image inference.
+- `src/explain.py`: Grad-CAM heatmap utility.
+
+## Limitations and responsible use
+This is a newly authored educational baseline based on the supplied project description, not the original project model or a validated fetal screening system. No dataset, trained weights, clinical labels, or performance results are included. Outputs are not diagnostic and must never guide pregnancy or treatment decisions. Real research requires ethics approval, expert-labelled data, privacy safeguards, external validation and clinical oversight.
