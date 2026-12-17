@@ -1,25 +1,26 @@
-# Smart Agriculture Assistance Platform — Smart India Hackathon
+# Smart Agriculture Assistance Platform — runnable portfolio baseline
 
-**Tech stack:** Java, Spring Boot, MySQL, RESTful APIs
+**Stack:** Java 17, Spring Boot, REST API, HTML, CSS, JavaScript
 
-## Overview
-A smart-agriculture decision-support platform developed in the context of Smart India Hackathon (SIH). The backend processes soil and environmental parameters to support data-driven crop recommendations.
+This portfolio implementation accepts soil and weather inputs and ranks a small sample crop catalogue using a transparent rule-based scoring baseline.
 
-## Core backend components
-- **REST API layer:** Java and Spring Boot endpoints for exchanging agricultural input data and recommendation results.
-- **Relational data model:** MySQL database design for soil, weather, crop, and farmer-related information.
-- **Recommendation logic:** Data-processing logic that uses available soil and environmental parameters to support crop selection.
-- **Decision support:** Organises input parameters and recommendation outputs to assist agricultural decision-making.
+## Run
+Requires Java 17 and Maven:
+```bash
+cd backend
+mvn spring-boot:run
+```
+Open `frontend/index.html`. Backend listens on port 8080.
 
-## Engineering areas demonstrated
-- Backend development with Java and Spring Boot.
-- RESTful API design and integration.
-- Relational database modelling with MySQL.
-- Processing structured agricultural and environmental data.
-- Translating a domain problem into a backend decision-support workflow.
+## API
+`POST /api/recommendations`
+```json
+{"soilType":"red","ph":6.5,"rainfallMm":650,"temperatureC":27,"nitrogen":40,"phosphorus":25,"potassium":30}
+```
+`GET /api/health`
 
-## Implementation status
-This folder currently documents the project based on the supplied summary. The original application source, API contracts, SQL schema, sample data, and setup instructions have not yet been added here. Add the actual implementation before describing this portfolio folder as a runnable application.
+## Method
+The demo compares soil category, rainfall range, temperature range and pH against a small crop catalogue. Output includes a transparent explanation and numeric demo score. Nutrient values are accepted but are not currently weighted.
 
-## Project context
-Developed as a Smart India Hackathon project. Describe your individual contribution accurately alongside the team context.
+## Scope and attribution
+This is a new portfolio implementation based on the SIH project description, not the original team repository or its source. It uses an in-memory catalogue and rule-based scoring; it does not connect to MySQL, live weather/soil APIs or a trained model. Recommendations are illustrative and must be checked against local agricultural expertise and current district/season guidance.
