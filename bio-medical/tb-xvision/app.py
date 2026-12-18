@@ -100,6 +100,28 @@ elif page=="Radiograph analysis":
         with t3:
             for name,status in [("Image ingestion","Complete"),("DICOM metadata audit","Not performed for this image upload"),("Lung segmentation","Model not connected"),("TB multi-class classifier","Model not connected"),("Bounding-box detector","Model not connected"),("Grad-CAM / calibration","Model not connected"),("External validation","Not performed")]:
                 st.write(f"**{name}**  ·  {status}")
+            from pathlib import Path
+            classifier_ckpt=Path("artifacts/tb_classifier.pt")
+            detector_ckpt=Path("artifacts/tb_detector.pt")
+            if classifier_ckpt.exists() and st.button("Run research classifier",key="run_tb_classifier"):
+                from src.inference import classify
+                scores=classify(image,classifier_ckpt)
+                st.write("Model class scores (numeric training labels; map only using your verified dataset label dictionary)")
+                st.bar_chart({f"class_{i}":float(v) for i,v in enumerate(scores)})
+                st.caption("Experimental model output only. These scores are not a TB diagnosis or clinical probability.")
+            if detector_ckpt.exists() and st.button("Run candidate-region detector",key="run_tb_detector"):
+                from src.inference import detect
+                from PIL import ImageDraw
+                result=detect(image,detector_ckpt)
+                preview=image.convert("RGB").resize((512,512));draw=ImageDraw.Draw(preview)
+                for box,score,label in zip(result["boxes"],result["scores"],result["labels"]):
+                    x1,y1,x2,y2=[int(v) for v in box];draw.rectangle((x1,y1,x2,y2),outline="#00e5c0",width=3);draw.text((x1,max(0,y1-16)),f"label {int(label)} · {float(score):.2f}",fill="#00e5c0")
+                st.image(preview,caption="Model candidate boxes · research only")
+                st.caption("Detector scores and boxes require held-out localization validation and expert review.")
+            if not classifier_ckpt.exists():
+                st.caption("Train src/train_classifier.py and save artifacts/tb_classifier.pt to enable classification inference.")
+            if not detector_ckpt.exists():
+                st.caption("Train src/train_detector.py with valid box annotations to enable localization inference.")
 elif page=="Model architecture":
     st.markdown("### Multi-task architecture")
     st.markdown('<div class="panel"><div class="eyebrow">PROPOSED MODEL</div><h3>Classification + localization with reliability layer</h3><p>CXR → image quality gate → optional lung segmentation → DenseNet / ConvNeXt / Swin encoder → bilateral context branch → classification head + bounding-box detector → calibrated probabilities + candidate regions → explanation / human review.</p></div>',unsafe_allow_html=True)
