@@ -22,6 +22,15 @@ A collection of practical projects across Python, applied machine learning, NLP,
 |---|---|---|
 | [RackMate — Robotic IT Hardware Sorting](robotics/rackmate/) | Python, Streamlit, FastAPI, SQLite, inverse kinematics, optional YOLO | Simulation-first pick-and-place arm, IT asset inventory, category sorting, REST integration and operator-confirmed vision intake |
 
+## Bio-medical AI research blueprints
+
+| Project | Stack / methods | Research focus |
+|---|---|---|
+| [Diabetic Foot Thermogram Intelligence](bio-medical/diabetic-foot-thermogram-intelligence/) | Python, PyTorch, U-Net++ / SegFormer, ConvNeXt, Siamese fusion, Grad-CAM | Plantar thermal segmentation, bilateral asymmetry analysis, uncertainty and cross-device validation |
+| [TB-XVision](bio-medical/tb-xvision/) | Python, PyTorch, DenseNet, ConvNeXt / Swin, multi-task detection, Grad-CAM | TB-related CXR classification, annotated-region localization, calibration and cross-source validation |
+
+These are advanced research blueprints, not completed or clinically validated models. The thermogram segmentation dataset does not itself provide clinical risk labels; classification requires a separately approved labelled cohort. Both projects are explicitly non-diagnostic research prototypes.
+
 ## Individual portfolio projects
 
 | Project | Stack | Focus |
