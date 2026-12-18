@@ -8,7 +8,9 @@ from vision import detect_components
 
 st.set_page_config(page_title="RackMate | IT Hardware Automation", page_icon="🦾", layout="wide")
 inventory = Inventory()
-arm = ArmSimulator(inventory)
+if "rackmate_arm" not in st.session_state:
+    st.session_state["rackmate_arm"] = ArmSimulator(inventory)
+arm = st.session_state["rackmate_arm"]
 st.markdown("""
 <style>
 .block-container {padding-top:1.5rem;max-width:1250px}
