@@ -113,6 +113,17 @@ elif page == "Image analysis":
         with tab3:
             for name,status in [("Image ingestion","Complete"),("Provenance review","Manual review required"),("Foot segmentation","Model not connected"),("Bilateral Siamese encoder","Model not connected"),("Clinical classification","Requires approved labelled cohort"),("Grad-CAM / uncertainty","Model not connected")]:
                 st.write(f"**{name}**  ·  {status}")
+            from pathlib import Path
+            checkpoint=Path("artifacts/foot_unet.pt")
+            if checkpoint.exists():
+                st.success("Segmentation checkpoint detected.")
+                if st.button("Run plantar segmentation",key="run_foot_seg"):
+                    from src.inference import segment_palm
+                    mask=segment_palm(image,checkpoint)
+                    fig,ax=plt.subplots(figsize=(7,5));ax.imshow(image.resize((mask.shape[1],mask.shape[0])));ax.imshow(mask,alpha=.42,cmap="winter",vmin=0,vmax=1);ax.axis("off");ax.set_title("Model-generated segmentation overlay · research only")
+                    st.pyplot(fig);plt.close(fig)
+            else:
+                st.caption("Train the U-Net and save artifacts/foot_unet.pt to enable model-generated segmentation here.")
 elif page == "Methodology":
     st.markdown("### Model architecture & research protocol")
     st.markdown('<div class="panel"><div class="eyebrow">PROPOSED PIPELINE</div><h3>Quality-aware bilateral feature fusion</h3><p>Thermogram → acquisition quality gate → plantar segmentation (U-Net++ / SegFormer) → ConvNeXt feature encoder → shared-weight Siamese comparison → gated fusion → calibrated prediction + abstention → Grad-CAM / occlusion review.</p></div>',unsafe_allow_html=True)
