@@ -103,14 +103,14 @@ elif page=="Radiograph analysis":
             from pathlib import Path
             classifier_ckpt=Path("artifacts/tb_classifier.pt")
             detector_ckpt=Path("artifacts/tb_detector.pt")
-            if classifier_ckpt.exists() and st.button("Run research classifier",key="run_tb_classifier"):
-                from src.inference import classify
-                scores=classify(image,classifier_ckpt)
-                st.write("Model class scores (numeric training labels; map only using your verified dataset label dictionary)")
-                st.bar_chart({f"class_{i}":float(v) for i,v in enumerate(scores)})
-                st.caption("Experimental model output only. These scores are not a TB diagnosis or clinical probability.")
+            if classifier_ckpt.exists():
+                if st.button("Run research classifier",key="run_tb_classifier"):
+                    from src.inference import classify
+                    scores=classify(image,classifier_ckpt)
+                    st.write("Model class scores (numeric training labels; map only using your verified dataset label dictionary)")
+                    st.bar_chart({f"class_{i}":float(v) for i,v in enumerate(scores)})
+                    st.caption("Experimental model output only. These scores are not a TB diagnosis or clinical probability.")
                 if st.button("Generate Grad-CAM explanation",key="run_tb_gradcam"):
-                    import torch
                     from torchvision import transforms
                     from src.inference import load_classifier
                     from src.explain import GradCAM
@@ -126,6 +126,8 @@ elif page=="Radiograph analysis":
                     finally:
                         explainer.close()
                     st.caption("Grad-CAM is a visualization of model sensitivity, not a validated lesion map or proof of clinical reasoning.")
+            else:
+                st.caption("Train src/train_classifier.py and save artifacts/tb_classifier.pt to enable classification inference.")
             if detector_ckpt.exists() and st.button("Run candidate-region detector",key="run_tb_detector"):
                 from src.inference import detect
                 from PIL import ImageDraw
