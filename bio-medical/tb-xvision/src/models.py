@@ -10,7 +10,7 @@ class CXRClassifier(nn.Module):
         elif backbone=="convnext_tiny":
             m=convnext_tiny(weights=ConvNeXt_Tiny_Weights.DEFAULT if pretrained else None);n=m.classifier[-1].in_features;m.classifier=nn.Identity()
         else:raise ValueError("backbone must be densenet121 or convnext_tiny")
-        self.encoder=m;self.head=nn.Sequential(nn.Dropout(.35),nn.Linear(n,num_classes))
+        self.backbone_name=backbone;self.encoder=m;self.head=nn.Sequential(nn.Dropout(.35),nn.Linear(n,num_classes))
     def forward(self,x):return self.head(self.encoder(x))
 
 def build_detector(num_classes):
