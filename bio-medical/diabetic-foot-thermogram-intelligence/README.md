@@ -39,7 +39,7 @@ Labels must be integer class IDs derived from a separately approved clinical coh
 python -m src.train_bilateral --csv data/bilateral_manifest.csv --data-root data --classes 2 --pretrained --out artifacts/bilateral_convnext.pt
 ```
 
-This classifier is a research model and is not yet surfaced as a clinical prediction in the dashboard. A single thermogram cannot be used as a bilateral input.
+The dashboard exposes paired classification when the sidebar view is set to Bilateral set and both left/right images are supplied. A single thermogram cannot be used as a bilateral input. The dashboard displays numeric class scores only; map them with the approved label dictionary.
 
 ## Model architecture
 - Segmentation: U-Net with Dice + BCE objective.
