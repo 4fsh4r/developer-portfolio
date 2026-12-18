@@ -29,7 +29,7 @@ A collection of practical projects across Python, applied machine learning, NLP,
 | [Diabetic Foot Thermogram Intelligence](bio-medical/diabetic-foot-thermogram-intelligence/) | Python, PyTorch, U-Net++ / SegFormer, ConvNeXt, Siamese fusion, Grad-CAM | Plantar thermal segmentation, bilateral asymmetry analysis, uncertainty and cross-device validation |
 | [TB-XVision](bio-medical/tb-xvision/) | Python, PyTorch, DenseNet, ConvNeXt / Swin, multi-task detection, Grad-CAM | TB-related CXR classification, annotated-region localization, calibration and cross-source validation |
 
-These are advanced research blueprints, not completed or clinically validated models. The thermogram segmentation dataset does not itself provide clinical risk labels; classification requires a separately approved labelled cohort. Both projects are explicitly non-diagnostic research prototypes.
+Both projects now include PyTorch model architectures, dataset loaders, patient-grouped training scripts, inference utilities, explainability helpers and checkpoint-aware Streamlit research dashboards. They are research implementations, not clinically validated systems; no trained weights or performance claims are included. The thermogram segmentation dataset does not itself provide clinical risk labels, so classification requires a separately approved labelled cohort.
 
 ## Individual portfolio projects
 
