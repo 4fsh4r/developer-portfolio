@@ -39,6 +39,11 @@ Labels must be integer class IDs derived from a separately approved clinical coh
 python -m src.train_bilateral --csv data/bilateral_manifest.csv --data-root data --classes 2 --pretrained --out artifacts/bilateral_convnext.pt
 ```
 
+Evaluate on a separately curated, patient-held-out test manifest:
+```bash
+python -m src.evaluate_bilateral --csv data/bilateral_test.csv --data-root data --checkpoint artifacts/bilateral_convnext.pt
+```
+
 The dashboard exposes paired classification when the sidebar view is set to Bilateral set and both left/right images are supplied. A single thermogram cannot be used as a bilateral input. The dashboard displays numeric class scores only; map them with the approved label dictionary.
 
 ## Model architecture
