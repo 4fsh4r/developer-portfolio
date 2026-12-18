@@ -109,6 +109,23 @@ elif page=="Radiograph analysis":
                 st.write("Model class scores (numeric training labels; map only using your verified dataset label dictionary)")
                 st.bar_chart({f"class_{i}":float(v) for i,v in enumerate(scores)})
                 st.caption("Experimental model output only. These scores are not a TB diagnosis or clinical probability.")
+                if st.button("Generate Grad-CAM explanation",key="run_tb_gradcam"):
+                    import torch
+                    from torchvision import transforms
+                    from src.inference import load_classifier
+                    from src.explain import GradCAM
+                    model,device=load_classifier(classifier_ckpt)
+                    target=model.encoder.features.denseblock4 if model.backbone_name=="densenet121" else model.encoder.features[-1]
+                    tf=transforms.Compose([transforms.Resize((384,384)),transforms.Grayscale(3),transforms.ToTensor(),transforms.Normalize([.485]*3,[.229]*3)])
+                    tensor=tf(image).unsqueeze(0).to(device)
+                    explainer=GradCAM(model,target)
+                    try:
+                        cam,logits=explainer(tensor)
+                        fig,ax=plt.subplots(figsize=(7,6));ax.imshow(image.resize((384,384)),cmap="gray");ax.imshow(cam.cpu().numpy(),cmap="jet",alpha=.38);ax.axis("off");ax.set_title("Grad-CAM · model attention visualization · research only")
+                        st.pyplot(fig);plt.close(fig)
+                    finally:
+                        explainer.close()
+                    st.caption("Grad-CAM is a visualization of model sensitivity, not a validated lesion map or proof of clinical reasoning.")
             if detector_ckpt.exists() and st.button("Run candidate-region detector",key="run_tb_detector"):
                 from src.inference import detect
                 from PIL import ImageDraw
