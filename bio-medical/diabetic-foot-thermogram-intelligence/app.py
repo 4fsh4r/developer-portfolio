@@ -124,6 +124,19 @@ elif page == "Image analysis":
                     st.pyplot(fig);plt.close(fig)
             else:
                 st.caption("Train the U-Net and save artifacts/foot_unet.pt to enable model-generated segmentation here.")
+            if side == "Bilateral set":
+                right_upload=st.file_uploader("Import paired right plantar image",type=["png","jpg","jpeg","tif","tiff"],key="paired_right_thermogram")
+                bilateral_ckpt=Path("artifacts/bilateral_convnext.pt")
+                if right_upload and bilateral_ckpt.exists() and st.button("Run bilateral research model",key="run_bilateral_foot"):
+                    from PIL import Image as PILImage
+                    from src.inference import classify_pair
+                    right_image=PILImage.open(right_upload).convert("RGB")
+                    scores=classify_pair(image,right_image,bilateral_ckpt)
+                    st.write("Numeric model class scores · map only using the cohort's approved label dictionary")
+                    st.bar_chart({f"class_{i}":float(v) for i,v in enumerate(scores)})
+                    st.caption("Experimental research scores only. These are not a diabetic-foot diagnosis or clinical risk estimate.")
+                elif not bilateral_ckpt.exists():
+                    st.caption("Train the bilateral ConvNeXt model and save artifacts/bilateral_convnext.pt to enable paired inference.")
 elif page == "Methodology":
     st.markdown("### Model architecture & research protocol")
     st.markdown('<div class="panel"><div class="eyebrow">PROPOSED PIPELINE</div><h3>Quality-aware bilateral feature fusion</h3><p>Thermogram → acquisition quality gate → plantar segmentation (U-Net++ / SegFormer) → ConvNeXt feature encoder → shared-weight Siamese comparison → gated fusion → calibrated prediction + abstention → Grad-CAM / occlusion review.</p></div>',unsafe_allow_html=True)
