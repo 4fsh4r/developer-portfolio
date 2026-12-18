@@ -57,3 +57,14 @@ See [BLUEPRINT.md](BLUEPRINT.md) for milestones, proposed folder layout, experim
 
 ## 9. Safety and limitations
 This project must not diagnose, prescribe treatment or replace foot examination. Thermography is sensitive to room temperature, acclimatization, camera calibration, distance, posture and recent activity. A model trained on one device or cohort may fail elsewhere. No clinical performance claim is valid until a sufficiently powered, independently validated study is completed.
+
+## Interactive research demo
+A Streamlit image-inspection application is included in `app.py`. It supports image upload, metadata display, exploratory intensity visualization and JSON inspection-report export. It intentionally does **not** produce segmentation masks, clinical risk scores, diagnoses or Grad-CAM because trained and validated model weights are not yet connected.
+
+Run locally:
+```bash
+python -m venv .venv
+# activate the environment, then:
+pip install -r requirements.txt
+streamlit run app.py
+```
