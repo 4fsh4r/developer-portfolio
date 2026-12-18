@@ -59,3 +59,14 @@ See [BLUEPRINT.md](BLUEPRINT.md) for the system design, dataset controls, experi
 
 ## 9. Safety and limitations
 Chest X-ray patterns are not specific to TB, and dataset labels may not represent microbiological confirmation or current clinical status. Performance can shift across hospitals, scanners, patient populations and disease prevalence. This is an educational research prototype, not a diagnostic system or substitute for radiologist / clinician assessment.
+
+## Interactive research demo
+A Streamlit image-inspection application is included in `app.py`. It supports chest X-ray upload, metadata display, a mild display-only contrast view, exploratory intensity visualization and JSON inspection-report export. It intentionally does **not** produce TB predictions, lesion boxes, diagnoses or Grad-CAM because trained and validated model weights are not yet connected.
+
+Run locally:
+```bash
+python -m venv .venv
+# activate the environment, then:
+pip install -r requirements.txt
+streamlit run app.py
+```
