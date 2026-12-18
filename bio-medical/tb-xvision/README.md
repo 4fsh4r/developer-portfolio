@@ -39,12 +39,20 @@ Coordinates are pixel coordinates in the original image. Foreground labels must 
 python -m src.train_detector --csv data/detection_manifest.csv --data-root data --classes 2 --out artifacts/tb_detector.pt
 ```
 
+Evaluate on a separately curated, patient/source-held-out test manifest:
+```bash
+python -m src.evaluate_classifier --csv data/classification_test.csv --data-root data --checkpoint artifacts/tb_classifier.pt
+python -m src.evaluate_detector --csv data/detection_test.csv --data-root data --checkpoint artifacts/tb_detector.pt
+```
+The detector evaluator uses TorchMetrics mAP; install `torchmetrics` and its detection extras / COCO dependencies as required by your environment.
+
 Here `--classes` includes background. For example, one foreground region class means `--classes 2`. The dashboard detects `artifacts/tb_detector.pt` and can draw candidate boxes.
 
 ## Architecture
 - Classification: DenseNet-121 baseline or ConvNeXt-Tiny challenger.
 - Localization: Faster R-CNN with ResNet-50-FPN backbone and custom predictor.
-- Explainability: Grad-CAM helper for a selected convolutional layer.
+- Explainability: Grad-CAM helper and dashboard action for a selected DenseNet / ConvNeXt convolutional layer.
+- Evaluation scripts: locked-set classification report and Faster R-CNN mAP evaluation.
 - Reliability: patient-grouped data splitting; external source validation, calibration, uncertainty and a full localization evaluation protocol are still required.
 
 ## Dataset controls
