@@ -1,0 +1,2 @@
+image,xmin,ymin,xmax,ymax,label,patient_id
+images/cxr_001.png,40,55,190,220,1,PATIENT_001
