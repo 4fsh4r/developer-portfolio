@@ -16,6 +16,12 @@ A collection of practical projects across Python, applied machine learning, NLP,
 |---|---|---|
 | [Omni AI Workbench](next-gen-ai/omni-ai-workbench/) | Python, Streamlit, OpenAI-compatible APIs, Ollama | Multi-provider chat, coding/study/research modes, file context and side-by-side model comparison |
 
+## Robotics & IT automation
+
+| Project | Stack | Engineering focus |
+|---|---|---|
+| [RackMate — Robotic IT Hardware Sorting](robotics/rackmate/) | Python, Streamlit, FastAPI, SQLite, inverse kinematics, optional YOLO | Simulation-first pick-and-place arm, IT asset inventory, category sorting, REST integration and operator-confirmed vision intake |
+
 ## Individual portfolio projects
 
 | Project | Stack | Focus |
