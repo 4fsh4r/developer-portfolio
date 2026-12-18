@@ -7,3 +7,4 @@ torchvision>=0.17
 pandas>=2.1
 scikit-learn>=1.4
 pydicom>=2.4
+torchmetrics>=1.3
