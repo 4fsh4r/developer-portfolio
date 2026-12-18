@@ -1,0 +1,2 @@
+left_image,right_image,label,patient_id
+images/left_001.png,images/right_001.png,0,PATIENT_001
